@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ibrahim Harhash — Creative Director</title>
 <meta name="description" content="Ibrahim Harhash is a creative director from Cairo, trained as an architect. Events, exhibition stands, stages, brand identities and concert visuals.">
@@ -27,6 +28,19 @@ a{color:inherit;text-decoration:none}
 .r6:hover{background:#7A3326;color:#fff}
 .r7:hover{background:#EF6461;color:#FFF6E8}
 .strip::-webkit-scrollbar{height:0}
+/* motion */
+@keyframes hh-in{from{opacity:0;translate:0 36px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes hh-rise{from{opacity:0;translate:0 64px}to{opacity:1;translate:0 0}}
+@keyframes hh-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+h1{animation:hh-in 1.1s cubic-bezier(.2,.7,.2,1) both}
+header{animation:hh-in .8s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){
+  section>*{animation:hh-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  section>img,section>video{animation:hh-wipe linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+a img{transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+a:hover img{scale:1.03}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>*{box-sizing:border-box}img,video{max-width:100%}html{scroll-behavior:smooth}</style>
 </head>

@@ -14,6 +14,19 @@
 <style>
 body{margin:0;background:#0d0d0d}
 a{color:inherit;text-decoration:none}
+/* motion */
+@keyframes hh-in{from{opacity:0;translate:0 36px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes hh-rise{from{opacity:0;translate:0 64px}to{opacity:1;translate:0 0}}
+@keyframes hh-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+h1{animation:hh-in 1.1s cubic-bezier(.2,.7,.2,1) both}
+header{animation:hh-in .8s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){
+  section>*{animation:hh-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  section>img,section>video{animation:hh-wipe linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+a img{transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+a:hover img{scale:1.03}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>*{box-sizing:border-box}img,video{max-width:100%}html{scroll-behavior:smooth}</style>
 </head>
@@ -46,18 +59,18 @@ a{color:inherit;text-decoration:none}
 
   <section style="background:#141414;color:#fff;padding:clamp(64px,9vw,128px) clamp(16px,4vw,56px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><span style="font-size:clamp(36px,5vw,72px);letter-spacing:-.04em;line-height:1">The identity</span><span style="font-family:'Covered By Your Grace',cursive;font-size:clamp(24px,2.4vw,32px);color:#EE0039">built from the pulse of the streets.</span></div>
-    <img src="/img1/74f1fcf4df2e.jpg" alt="The Resilience wordmark: red distorted letters inside an oval, on black" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">
+    <div style="display:flex;justify-content:center;padding:clamp(32px,6vw,96px) 0"><img src="/img2/7c78bd8708cb.png" alt="The Resilience wordmark: red distorted letters inside an oval" style="width:min(86%,980px);height:auto;display:block"></div>
     <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px);align-items:center">
       <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:20px">
         <span style="font-size:13px;letter-spacing:.08em;color:#9a9a9a">THE MARK</span>
         <p style="margin:0;font-size:clamp(26px,3vw,44px);line-height:1.1;letter-spacing:-.03em">A pulse fused with a voice-record glyph. Not just a mark, a trace.</p>
         <p style="margin:0;font-size:17px;line-height:1.6;color:#d6d6d6;max-width:540px">Distorted, minimal, modular. Raw geometry under controlled tension, for a brand from Cairo's streets that believes in presence over polish. Glitched, stacked or cut down to RSLNC, it stays quiet to most people and obvious to the ones it's for.</p>
       </div>
-      <img src="/img2/ba56c13cf3f3.jpg" alt="The Resilience pulse mark in red on black" style="flex:1 1 420px;min-width:0;width:100%;aspect-ratio:16/9;object-fit:cover;display:block">
+      <div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center;padding:clamp(16px,3vw,40px)"><img src="/img2/682f2b0ee22d.png" alt="The Resilience pulse mark in red" style="width:100%;max-width:620px;height:auto;display:block"></div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px">
-      <img src="/img2/d7bfa873bd3f.jpg" alt="Resilience x 42 set in four typefaces, from sharp blackletter to script" style="grid-column:span 7;width:100%;aspect-ratio:16/9;object-fit:cover;display:block">
-      <img src="/img1/39db6fab61ca.jpg" alt="Repeating pattern of red spark shapes on black" style="grid-column:span 5;width:100%;height:100%;object-fit:cover;display:block">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><span style="font-size:13px;letter-spacing:.08em;color:#9a9a9a">THE PATTERN</span><span style="font-family:'Covered By Your Grace',cursive;font-size:26px;color:#EE0039">sparks and hearts, on repeat.</span></div>
+      <img src="/img2/a26c6acdfd82.png" alt="Repeating pattern of red spark and heart shapes" style="width:100%;height:auto;display:block">
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);border-top:1px solid rgba(255,255,255,.25);padding-top:28px">
       <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px">
@@ -76,15 +89,6 @@ a{color:inherit;text-decoration:none}
           <li style="padding:10px 0">The process is the product.</li>
         </ul>
       </div>
-    </div>
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:clamp(16px,3vw,40px)"><span style="font-size:13px;letter-spacing:.08em;color:#9a9a9a">APPLIED · TAGS, LABELS, PACKAGING, PIECES</span><span style="font-family:'Covered By Your Grace',cursive;font-size:26px;color:#EE0039">coded for the real ones.</span></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
-      <img src="/img2/bcb8ed705a24.jpg" alt="Hang tag with the pulse mark" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
-      <img src="/img1/670237e6dfb5.jpg" alt="Size labels S, M, L, XL with the pulse mark" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
-      <img src="/img2/dfe7781aa72a.jpg" alt="Silver mailer bag with the oval logo" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
-      <img src="/img2/b5ebba46ecb5.jpg" alt="White tee with the Resilience 42 print" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
-      <img src="/img1/8d7de688e4d7.jpg" alt="Black bomber jacket with the white pulse mark across the chest" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
-      <img src="/img1/4b4babf22c85.jpg" alt="White cap with the red globe pulse logo" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
     </div>
   </section>
 

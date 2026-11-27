@@ -8,92 +8,114 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&amp;family=Inter:wght@300;400;500&amp;display=swap">
 <style>
+*{box-sizing:border-box}
 body{margin:0;background:#0b0b0b}
 a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
 @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
 .ring{animation:ring 1.8s ease-out infinite}
 .ring2{animation:ring 1.8s ease-out .6s infinite}
 @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
 .shake{animation:shake 1.2s ease-in-out infinite}
-@keyframes suck{0%{transform:scale(1) rotate(0);filter:blur(0);opacity:1}60%{filter:blur(2px) hue-rotate(90deg)}100%{transform:scale(0) rotate(620deg);filter:blur(10px);opacity:0}}
-.sucked{animation:suck 1.15s cubic-bezier(.7,0,.9,.35) forwards;transform-origin:50% 50%}
-@keyframes hole{0%{transform:translate(-50%,-50%) scale(0)}40%{transform:translate(-50%,-50%) scale(1.2)}100%{transform:translate(-50%,-50%) scale(40)}}
-.hole{animation:hole 1.9s cubic-bezier(.5,0,.2,1) .25s both}
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes ringfade{0%{opacity:0}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
-.disc{animation:spin .7s linear infinite,ringfade 1.6s ease .2s both}
-@keyframes bars{0%,100%{opacity:0}10%,30%,50%,70%{opacity:1}20%,40%,60%{opacity:0}}
-.bars{animation:bars .9s steps(1) .15s both}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.rise{animation:rise .5s ease 1.7s both}
-.rise2{animation:rise .5s ease 2.1s both}
-.rise3{animation:rise .5s ease 2.5s both}
-@keyframes glitch{0%,100%{text-shadow:3px 0 #E4318F,-3px 0 #00FFE0;transform:none}20%{text-shadow:-4px 0 #E4318F,4px 0 #00FFE0;transform:translateX(2px) skewX(-6deg)}40%{text-shadow:2px 2px #E4318F,-2px -2px #00FFE0;transform:translateX(-3px)}60%{text-shadow:-3px 0 #E4318F,3px 0 #00FFE0;transform:skewX(4deg)}80%{text-shadow:4px -1px #E4318F,-4px 1px #00FFE0;transform:translateX(1px)}}
-.glitch{animation:glitch .35s steps(2) infinite}
+@keyframes grow{from{scale:1}to{scale:1.35}}
+.big{animation:shake 1.2s ease-in-out infinite,grow .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes jolt{0%{transform:translate(0,0)}15%{transform:translate(-14px,6px)}30%{transform:translate(12px,-8px)}45%{transform:translate(-8px,-4px)}60%{transform:translate(6px,8px)}80%{transform:translate(-3px,2px)}100%{transform:translate(0,0)}}
+@keyframes jolt2{0%{transform:translate(0,0)}15%{transform:translate(14px,-6px)}30%{transform:translate(-12px,8px)}45%{transform:translate(8px,4px)}60%{transform:translate(-6px,-8px)}80%{transform:translate(3px,-2px)}100%{transform:translate(0,0)}}
+.ja{animation:jolt .45s ease-out}
+.jb{animation:jolt2 .45s ease-out}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+.flash{animation:flash .5s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+.shard{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;background:#E4318F;animation:fly .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(10px) rotate(-3deg)}to{opacity:1;transform:rotate(-3deg)}}
+.pop{animation:pop .35s ease both}
+.crack{opacity:0;transition:opacity .2s}
+.decbtn{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 </style>
-<style>*{box-sizing:border-box}[hidden]{display:none!important}</style>
 </head>
 <body>
-<div style="position:relative;min-height:100vh;min-height:100svh;background:#0b0b0b;color:#fff;font-family:Inter,Helvetica,Arial,sans-serif;font-weight:300;overflow:hidden;display:flex;flex-direction:column">
-  <div id="call" style="position:absolute;inset:0;display:flex;flex-direction:column">
-    <img src="/img2/e3d64c96eab2.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.45);transform:scale(1.15)">
+<div style="position:relative;min-height:100vh;min-height:100svh;background:#0b0b0b;color:#fff;font-family:Inter,Helvetica,Arial,sans-serif;font-weight:300;overflow:hidden">
+  <img src="/img2/e3d64c96eab2.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.45);transform:scale(1.15)">
 
+  <div id="call" style="position:absolute;inset:0;display:flex;flex-direction:column">
     <div style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,56px);font-size:13px;letter-spacing:.06em">
       <span>IBRAHIM HARHASH · CAIRO</span>
-      <button type="button" data-decline style="background:none;border:0;border-bottom:1px solid #fff;color:#fff;font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer;padding:0 0 2px">skip the call →</button>
+      <button type="button" id="skip" data-decline style="background:none;border:0;border-bottom:1px solid #fff;color:#fff;font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer;padding:0 0 2px">skip the call →</button>
     </div>
 
     <div style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(24px,4vw,48px) 16px clamp(40px,6vw,72px);text-align:center">
       <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
-        <span style="font-size:14px;letter-spacing:.12em;opacity:.8">INCOMING VIDEO CALL…</span>
+        <span id="status" style="font-size:14px;letter-spacing:.12em;opacity:.85">INCOMING VIDEO CALL…</span>
         <div style="position:relative;width:180px;height:180px">
           <span class="ring" aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;border:2px solid #C6FF00"></span>
           <span class="ring2" aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;border:2px solid #C6FF00"></span>
           <img src="/img2/e3d64c96eab2.jpg" alt="Ibrahim Harhash" style="position:relative;width:180px;height:180px;border-radius:50%;object-fit:cover;display:block;border:3px solid #fff">
         </div>
-        <span style="font-size:clamp(40px,6vw,84px);letter-spacing:-.045em;line-height:1">Ibrahim Harhash</span>
+        <span id="caller" style="font-size:clamp(40px,6vw,84px);letter-spacing:-.045em;line-height:1">Ibrahim Harhash</span>
         <span style="font-size:16px;opacity:.85">creative director · cairo · probably wants to show you something</span>
-        <span style="font-family:'Covered By Your Grace',cursive;font-size:28px;color:#E4318F;transform:rotate(-3deg)">pick up. it's about your next project.</span>
+        <span id="line" class="pop" style="font-family:'Covered By Your Grace',cursive;font-size:30px;color:#E4318F;transform:rotate(-3deg)">pick up. it's about your next project.</span>
       </div>
-      <div style="display:flex;gap:clamp(64px,14vw,200px);align-items:flex-start">
-        <button type="button" data-decline style="display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;color:#fff;cursor:pointer;font:inherit">
-          <span style="width:84px;height:84px;border-radius:50%;background:#E4318F;display:flex;align-items:center;justify-content:center">
+
+      <div style="display:flex;gap:clamp(64px,14vw,200px);align-items:flex-start;justify-content:center">
+        <button type="button" id="decline" data-decline aria-label="Decline" style="display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;color:#fff;cursor:pointer;font:inherit">
+          <span id="decbtn" class="decbtn" style="position:relative;width:84px;height:84px;border-radius:50%;background:#E4318F;display:flex;align-items:center;justify-content:center">
             <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            <svg viewBox="0 0 84 84" aria-hidden="true" style="position:absolute;inset:0;width:84px;height:84px;fill:none;stroke:#0b0b0b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round">
+              <path class="crack" d="M42 4 L46 22 L38 30 L44 42"/>
+              <path class="crack" d="M44 42 L64 50 L72 66"/>
+              <path class="crack" d="M44 42 L30 56 L32 74 M30 56 L14 58"/>
+              <path class="crack" d="M46 22 L62 14 M38 30 L18 24 L8 34"/>
+            </svg>
           </span>
-          <span style="font-size:15px">not now</span>
+          <span id="declabel" style="font-size:15px">not now</span>
         </button>
+        <span id="shards" hidden aria-hidden="true" style="position:relative;width:84px;height:84px;display:block">
+          <span class="shard" style="--dx:-160px;--dy:-120px;--rot:-220deg;clip-path:polygon(0 0,100% 20%,40% 100%)"></span>
+          <span class="shard" style="--dx:140px;--dy:-150px;--rot:180deg;clip-path:polygon(20% 0,100% 60%,0 80%)"></span>
+          <span class="shard" style="--dx:-120px;--dy:160px;--rot:260deg;clip-path:polygon(0 30%,100% 0,70% 100%)"></span>
+          <span class="shard" style="--dx:170px;--dy:120px;--rot:-300deg;clip-path:polygon(50% 0,100% 100%,0 70%)"></span>
+          <span class="shard" style="--dx:-30px;--dy:220px;--rot:140deg;clip-path:polygon(0 0,100% 50%,30% 100%)"></span>
+          <span class="shard" style="--dx:40px;--dy:-220px;--rot:-120deg;clip-path:polygon(0 60%,60% 0,100% 100%)"></span>
+        </span>
         <a href="/" style="display:flex;flex-direction:column;align-items:center;gap:12px">
-          <span class="shake" style="width:84px;height:84px;border-radius:50%;background:#C6FF00;display:flex;align-items:center;justify-content:center">
+          <span id="answer" class="shake" style="width:84px;height:84px;border-radius:50%;background:#C6FF00;display:flex;align-items:center;justify-content:center">
             <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>
           </span>
-          <span style="font-size:15px">answer</span>
+          <span id="anslabel" style="font-size:15px">answer</span>
         </a>
       </div>
     </div>
   </div>
-
-  <a id="nope" hidden href="/" aria-label="Go to the home page" style="position:absolute;inset:0;display:block;overflow:hidden">
-      <span class="bars" aria-hidden="true" style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,255,224,.55) 22px 25px,transparent 25px 61px,rgba(228,49,143,.6) 61px 66px,transparent 66px 140px)"></span>
-      <span class="disc" aria-hidden="true" style="position:absolute;left:50%;top:50%;width:260px;height:260px;border-radius:50%;background:conic-gradient(from 0deg,#E4318F,transparent 25%,#00FFE0 50%,transparent 75%,#E4318F);filter:blur(6px)"></span>
-      <span class="hole" aria-hidden="true" style="position:absolute;left:50%;top:50%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#000 58%,#050505 66%,rgba(0,0,0,.6) 72%,transparent 74%)"></span>
-      <span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:16px">
-        <span class="rise glitch" style="font-size:clamp(56px,9vw,140px);letter-spacing:-.05em;line-height:.9;font-weight:400">nope.</span>
-        <span class="rise2" style="font-size:clamp(22px,2.6vw,36px);letter-spacing:-.02em;max-width:720px;line-height:1.2">You can't skip this one.</span>
-        <span class="rise2" style="font-family:'Covered By Your Grace',cursive;font-size:clamp(30px,3.4vw,48px);color:#E4318F;transform:rotate(-3deg)">trust me. you're gonna need it.</span>
-        <span class="rise3" style="font-size:13px;letter-spacing:.12em;opacity:.75;margin-top:24px">TAKING YOU TO THE WORK ANYWAY →</span>
-      </span>
-    </a>
+  <div id="flash" hidden aria-hidden="true" style="position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.16em;color:#E4318F;pointer-events:none">CALL DECLINED</div>
 </div>
 <script>
 (function(){
   try{sessionStorage.setItem('hh_seen','1')}catch(e){}
-  var done=false;
-  document.querySelectorAll('[data-decline]').forEach(function(b){b.addEventListener('click',function(){
-    if(done)return;done=true;
-    document.getElementById('call').classList.add('sucked');
-    document.getElementById('nope').hidden=false;
-    setTimeout(function(){location.href='/'},3600);
-  })});
+  var n=0, MAX=5, t;
+  var lines=["pick up. it's about your next project.","he's calling again.","you can't decline someone this persistent.","the button is starting to give up.","one more and it's done for.","the decline button left the chat."];
+  var labels=['not now','not now','no.','still no','n-no…'];
+  var $=function(id){return document.getElementById(id)};
+  var cracks=document.querySelectorAll('.crack');
+  function decline(){
+    if(n>=MAX)return;
+    n++;
+    var call=$('call'); call.className=''; void call.offsetWidth; call.className=(n%2?'ja':'jb');
+    var f=$('flash'); f.hidden=false; f.className=''; void f.offsetWidth; f.className='flash';
+    clearTimeout(t); t=setTimeout(function(){f.hidden=true},520);
+    $('status').textContent=n>=MAX?'ONLY ONE WAY OUT':'INCOMING VIDEO CALL… AGAIN ('+(n+1)+')';
+    $('status').style.color='#C6FF00';
+    $('caller').textContent='Ibrahim Harhash ('+(n+1)+')';
+    var l=$('line'); l.textContent=lines[n]; l.className=''; void l.offsetWidth; l.className='pop';
+    for(var i=0;i<cracks.length;i++){cracks[i].style.opacity=(n>i?1:0)}
+    if(n>=MAX){
+      $('decline').hidden=true; $('skip').hidden=true; $('shards').hidden=false;
+      $('answer').className='big'; $('anslabel').textContent='answer. it was always going to be answer.'; $('anslabel').style.marginTop='22px';
+    }else{
+      $('declabel').textContent=labels[n];
+      $('decbtn').style.transform='scale('+(1-n*.09)+') rotate('+(n*9*(n%2?1:-1))+'deg) translateY('+(n*4)+'px)';
+    }
+  }
+  document.querySelectorAll('[data-decline]').forEach(function(b){b.addEventListener('click',decline)});
 })();
 </script>
 </body>
