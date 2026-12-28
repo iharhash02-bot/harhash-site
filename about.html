@@ -2,109 +2,343 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About — Harhash</title>
-<meta name="description" content="Ibrahim Harhash is a creative director from Cairo, an architect by background. Events, exhibition stands, stages, brand identities and concert visuals.">
-<meta property="og:title" content="About — Harhash">
-<meta property="og:description" content="Ibrahim Harhash is a creative director from Cairo, an architect by background. Events, exhibition stands, stages, brand identities and concert visuals.">
-<meta property="og:image" content="/img2/e3d64c96eab2.jpg">
+<title>Harhash about</title>
+<meta name="description" content="Ibrahim Harhash, creative director. Event spaces, exhibition stands, concert visuals and brand identities.">
+<meta property="og:title" content="Harhash about">
+<meta property="og:description" content="Ibrahim Harhash, creative director. Event spaces, exhibition stands, concert visuals and brand identities.">
+<meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&amp;family=Inter:wght@300;400;500&amp;display=swap">
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&amp;family=Inter+Tight:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Reem+Kufi:wght@500&amp;display=swap">
 <style>
 body{margin:0;background:#f4f2ee}
 a{color:inherit;text-decoration:none}
-/* motion */
-@keyframes hh-in{from{opacity:0;translate:0 36px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
-@keyframes hh-rise{from{opacity:0;translate:0 64px}to{opacity:1;translate:0 0}}
-@keyframes hh-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-h1{animation:hh-in 1.1s cubic-bezier(.2,.7,.2,1) both}
-header{animation:hh-in .8s cubic-bezier(.2,.7,.2,1) both}
-@supports (animation-timeline: view()){
-  section>*{animation:hh-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-  section>img,section>video{animation:hh-wipe linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-}
-a img{transition:scale .5s cubic-bezier(.2,.7,.2,1)}
-a:hover img{scale:1.03}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.h5{--m:clamp(24px,6vw,104px);--g:#6b6b6b;--ln:rgba(17,17,17,.14);--pk:#E4318F;--lm:#C6FF00;position:relative;background:#f4f2ee;color:#111;font-family:'Inter Tight',Inter,Helvetica,Arial,sans-serif;font-weight:400;overflow:hidden;-webkit-font-smoothing:antialiased}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gr{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-size:90px 90px;mix-blend-mode:multiply;animation:gr 1.2s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.gr{animation:none}}
+/* header */
+.hd{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px var(--m)}
+.hd-l{font-family:'Covered By Your Grace',cursive;font-size:40px;line-height:1;color:var(--pk)}
+.hd-n{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);font-size:15px;flex-wrap:wrap}
+.hd-n a:not(.hd-c){position:relative}
+.hd-n a:not(.hd-c)::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hd-n a:hover::after{transform:scaleX(1)}
+.hd-c{background:var(--lm);padding:6px 12px;border-radius:999px}
+
+/* contact */
+.ct{position:relative;z-index:1;background:var(--lm);padding:clamp(72px,9vw,140px) var(--m) 32px;display:flex;flex-direction:column;gap:18px}
+.ct-k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ct-q{margin:20px 0 0;font-size:clamp(20px,1.8vw,28px);letter-spacing:-.02em}
+.ct-h{margin:0;font-size:clamp(80px,14vw,240px);line-height:.82;letter-spacing:-.07em;font-weight:500}
+.ct-e{align-self:flex-start;font-size:clamp(22px,3vw,46px);letter-spacing:-.03em;border-bottom:2px solid #111;word-break:break-word;margin-top:10px}
+.ct-f{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:clamp(48px,7vw,112px);font-size:15px}
+.ct-ln{display:flex;gap:28px;flex-wrap:wrap}
+.ct-c{font-size:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,.2)}
+
+.ct-h{overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ct-mq{display:inline-flex;gap:.3em;animation:ctm 18s linear infinite}
+.ct-mq span{display:inline-block}
+@keyframes ctm{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ct-mq{animation:none}}
+.sw-hd h2{display:inline-block}
+.ab-im{overflow:hidden}
+.ab-im img{will-change:transform}
+.rw{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:899px){.hx-b{grid-template-columns:minmax(0,1fr)}.hx-s{justify-self:start}}
+.nm sup{font-size:max(9px,.16em)}
+@media (max-width:899px){.hc figcaption em{display:none}}
+@media (hover:none){.hx-note b{display:none}}
+
+
+.ct-h{margin:0;font-size:clamp(80px,14vw,240px);line-height:.82;letter-spacing:-.07em;font-weight:500}
+.ct-h{overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ct-mq{display:inline-flex;gap:.3em;animation:ctm 18s linear infinite}
+.ct-mq span{display:inline-block}
+@keyframes ctm{to{transform:translateX(-50%)}}
+.ct-h{padding:.1em 0 .2em;line-height:.9}
+
+
+.hw{font-family:'Covered By Your Grace',cursive!important;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.15}
+.hd-n a[aria-current]:not(.hd-c){color:#111}
+.hd-n a[aria-current]:not(.hd-c)::after{transform:scaleX(1)}
+.hd-c[aria-current]{background:#111;color:var(--lm)}
+.lab2{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.pg{padding:0 var(--m)}
+
+.hd{overflow:visible!important;z-index:100!important;opacity:1!important;clip-path:none!important;height:auto!important;max-height:none!important;grid-column:auto!important;font-size:inherit;animation:none!important;transform:none!important}
+:has(> .hd){clip-path:none!important;padding-left:0!important;padding-right:0!important;max-width:none!important;animation:none!important;overflow:visible!important}
+.hd-n{position:relative}
+.wd{position:static;display:inline-flex}
+.wd>a{position:relative}
+.wd>a::before{content:"";position:absolute;left:-24px;right:-24px;top:100%;height:22px}
+.wd-p{position:absolute;top:calc(100% + 18px);right:0;left:auto;z-index:200;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;width:min(480px,calc(100vw - 48px));padding:20px 22px;background:#f4f2ee;color:#111;border:1px solid #111;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.wd:hover .wd-p,.wd:focus-within .wd-p{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.wd-c{display:flex;flex-direction:column;gap:10px}
+.wd-h{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6b6b6b;padding-bottom:8px;border-bottom:1px solid #111}
+.wd-p ul{list-style:none;margin:0;padding:0}
+.wd-p li a{display:flex;gap:10px;align-items:baseline;padding:5px 0;font-size:15px;color:#111!important;transition:padding .3s}
+.wd-p li a::after{display:none!important}
+.wd-p li a span{font-family:'JetBrains Mono',monospace;font-size:10px;color:#6b6b6b;padding:1px 4px;transition:background .25s,color .25s}
+.wd-p li a:hover{padding-left:6px}
+.wd-p li a:hover span,.wd-p li a[aria-current] span{background:#C6FF00;color:#111}
+.wd-all{margin-top:auto;align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #111;color:#111!important}
+.wd-all::after{display:none!important}
+@media (max-width:640px){.wd-p{grid-template-columns:minmax(0,1fr);left:0;right:0;width:auto;top:calc(100% + 12px)}}
+
+.ldr{position:fixed;inset:0;z-index:9999;background:#f4f2ee;display:flex;align-items:center;justify-content:center;clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1);animation:ldrSafe .01s 6s forwards}
+.ldr.done{clip-path:inset(0 0 100% 0);pointer-events:none}
+.ldr.cover{clip-path:inset(0 0 0 0)!important;transition:clip-path .55s cubic-bezier(.7,0,.2,1);pointer-events:all}
+.ldr.pre{clip-path:inset(100% 0 0 0);transition:none}
+@keyframes ldrSafe{to{clip-path:inset(0 0 100% 0);pointer-events:none}}
+.ldr-in{position:relative;width:min(560px,84vw);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ldr-h{display:flex;align-items:baseline;font-family:'Covered By Your Grace',cursive;color:#E4318F;font-size:clamp(96px,14vw,180px);line-height:1;transform-origin:50% 70%}
+.ldr-h1{display:inline-block;clip-path:inset(100% 0 0 0);animation:ldrUp .8s .1s cubic-bezier(.2,.8,.2,1) forwards}
+.ldr-d{display:inline-block;opacity:0;transform:translateY(-.6em);animation:ldrDot .55s .78s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes ldrUp{from{clip-path:inset(100% 0 0 0);transform:translateY(.12em)}to{clip-path:inset(-20% -20% -20% -20%);transform:none}}
+@keyframes ldrDot{to{opacity:1;transform:none}}
+.ldr.out .ldr-h{animation:ldrOut .5s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes ldrOut{to{transform:scale(.86);opacity:0}}
+.ldr-s{position:absolute;left:50%;top:calc(50% + clamp(70px,9vw,110px));width:18px;height:18px;margin-left:-9px;border-radius:50%;border:1.5px solid rgba(17,17,17,.14);border-top-color:#111;opacity:0;transition:opacity .3s;animation:ldrSpin .8s linear infinite}
+.ldr.slow .ldr-s{opacity:1}
+@keyframes ldrSpin{to{transform:rotate(360deg)}}
+.ldr.quick .ldr-h1,.ldr.quick .ldr-d{animation:none;clip-path:none;opacity:1;transform:none}.ldr.quick .ldr-h{font-size:clamp(64px,8vw,110px)}
+.ldr-g{width:100%;display:none;flex-direction:column;gap:8px;margin-top:28px}.ldr.play .ldr-g{display:flex}.ldr.play .ldr-s{display:none}
+.hgame{display:block;width:100%;height:160px;cursor:pointer;touch-action:manipulation}
+.ldr-tip{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#6b6b6b;text-align:center}.ldr-tip b{color:#111;font-weight:400;border:1px solid #111;padding:0 5px;border-radius:3px}
+.ldr.offl{clip-path:inset(0)!important;pointer-events:all}.ldr.offl .ldr-h{font-size:clamp(64px,8vw,110px)}
+@media (prefers-reduced-motion:reduce){.ldr{transition:opacity .3s}.ldr.done{opacity:0;clip-path:none}.ldr-h1,.ldr-d{animation:none;clip-path:none;opacity:1;transform:none}.ldr-s{animation:none}}
+
+.hd-n{display:none!important}
+.hd{min-height:clamp(56px,6vw,84px)}
+.h5 .hd .hd-l,.hd .hd-l{color:#E4318F!important}
+.hd-l{position:fixed!important;top:clamp(12px,1.6vw,22px);left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:401;margin:0!important;line-height:1!important}
+.hd::before{content:"";position:fixed;left:0;right:0;top:0;height:clamp(64px,7vw,92px);z-index:399;pointer-events:none;background:rgba(244,242,238,.35);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.fbar{position:fixed;z-index:400;left:50%;bottom:clamp(14px,2vw,26px);transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(244,242,238,.55);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.6);font-family:'Inter Tight',sans-serif}
+.fbar a,.fbar button{color:#111;font:inherit;font-size:14px;line-height:1;padding:10px 15px;border-radius:999px;background:none;border:0;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s;display:inline-block}
+.fbar a:hover,.fbar button:hover{background:rgba(17,17,17,.07)}
+.fbar a[aria-current="page"]{background:#111;color:#C6FF00;box-shadow:none}
+.fbar .fb-c{background:#C6FF00;color:#111}.fbar .fb-c:hover{background:#d8ff4d}.fbar .fb-c[aria-current="page"]{box-shadow:none}
+.fb-t{max-width:0;padding-left:0!important;padding-right:0!important;overflow:hidden;opacity:0;transition:max-width .4s,padding .4s,opacity .3s!important}
+.fbar.up .fb-t{max-width:48px;padding-left:14px!important;padding-right:14px!important;opacity:1}
+.fb-x{display:contents}.fb-ab2{display:none!important}
+@media (max-width:640px){.fb-ab2{display:inline-block!important}}.fb-m{display:none;position:relative}
+.fb-w{position:relative;display:inline-flex}
+.fb-w>a::after{content:"";position:absolute;left:-10px;right:-10px;bottom:100%;height:18px}
+.fb-p,.fb-mp{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translate(-50%,8px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;width:min(460px,calc(100vw - 32px));padding:18px 20px;background:#f4f2ee;color:#111;border:1px solid #111;border-radius:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.fb-w:hover .fb-p,.fb-w:focus-within .fb-p,.fb-w.on .fb-p,.fb-m:focus-within .fb-mp,.fb-m.on .fb-mp{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.fb-h{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6b6b6b;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid rgba(17,17,17,.14)}
+.fb-p ul{list-style:none;margin:0;padding:0}.fb-p li a{color:#111;display:flex;gap:10px;padding:6px 0;font-size:15px;border-radius:0;background:none!important;box-shadow:none!important}
+.fb-p li a[aria-current="page"]{color:#111;text-decoration:underline;text-decoration-color:#C6FF00;text-decoration-thickness:3px;text-underline-offset:3px}
+.fb-p li a span{font-family:'JetBrains Mono',monospace;font-size:10px;color:#6b6b6b;padding-top:3px}.fb-p li a:hover,.fb-p li a[aria-current="page"]{color:#E4318F}
+.fb-all{color:#111!important;font-size:13px!important;padding:12px 0 0!important;border-bottom:1px solid #111;border-radius:0!important;background:none!important;align-self:flex-start;display:inline-block}
+.fb-pc{display:flex;flex-direction:column}
+.fb-mp{grid-template-columns:minmax(0,1fr);width:150px;gap:2px;padding:8px}.fb-mp a{color:#111!important;border-radius:8px!important}.fb-mp a:hover{background:rgba(17,17,17,.06)!important}
+.ct{padding-bottom:calc(clamp(40px,5vw,72px) + 64px)!important}
+@media (max-width:640px){.fb-ab{display:none!important}.fb-x{display:none}.fb-m{display:inline-flex}.fbar a,.fbar button{font-size:13px;padding:10px 12px}.fb-w{position:static}.fb-w>a::after{display:none}.fb-p{left:50%;box-sizing:border-box;width:calc(100vw - 32px);max-width:420px;gap:16px;padding:16px 18px;max-height:calc(100vh - 120px);overflow:auto}.fb-p li a{font-size:14px;padding:7px 0}.fb-all{margin-top:auto;padding:10px 0 0!important;font-weight:500}}
+@media (hover:none){.fb-w:not(.on):hover .fb-p,.fb-w:not(.on):focus-within .fb-p{opacity:0;visibility:hidden}}
+@media (max-width:370px){.fbar a,.fbar button{padding:10px 9px}}
+
+
+.ai-fr{border-radius:18px;overflow:hidden}
+.pill{background:var(--lm);font-size:14px;padding:7px 12px;border-radius:999px}
+.ul{border-bottom:1px solid #111;padding-bottom:2px;transition:color .3s,border-color .3s}
+.ul:hover{color:var(--pk);border-color:var(--pk)}
+.ai{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(40px,6vw,112px);align-items:end;padding-top:clamp(48px,7vw,120px);padding-bottom:clamp(80px,10vw,160px)}
+.ai-tx{display:flex;flex-direction:column;gap:24px}
+.ai-h{margin:0;font-weight:400;font-size:clamp(38px,5vw,80px);line-height:1;letter-spacing:-.05em;max-width:14ch}
+.ai-p{margin:0;font-size:clamp(20px,1.8vw,28px);line-height:1.28;letter-spacing:-.025em;max-width:30ch}
+.ai-p2{margin:0;font-size:17px;line-height:1.6;color:#333;max-width:56ch}
+.ai-row{display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:15px}
+.ai-im{margin:0}
+.ai-fr{display:block;overflow:hidden}
+.ai-fr img{display:block;width:100%;height:auto;filter:grayscale(1);transform:scale(1.08);will-change:transform}
+.ai-im figcaption{margin-top:14px;font-size:clamp(22px,2vw,30px);color:var(--pk);transform:rotate(-2deg)}
+.sx{padding-top:clamp(40px,5vw,80px)}
+.sx-hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1.5px solid #111}
+.sx-hd h2,.bl-h,.th-h{margin:0;font-weight:500;font-size:clamp(40px,5.4vw,84px);letter-spacing:-.05em;line-height:.95}
+.xl{list-style:none;margin:0;padding:0}
+.xr{display:grid;grid-template-columns:clamp(40px,5vw,80px) minmax(0,1.2fr) minmax(0,170px) minmax(0,1.3fr);gap:16px;align-items:baseline;padding:clamp(18px,2vw,28px) 0;border-bottom:1px solid var(--ln)}
+.xr-n{justify-self:start;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g);padding:1px 5px;transition:background .3s,color .3s}
+.xr:hover .xr-n{background:var(--lm);color:#111}
+.xr-r{display:flex;flex-direction:column;gap:4px}
+.xr-r b{font-weight:400;font-size:clamp(22px,2.2vw,34px);letter-spacing:-.035em;line-height:1.05}
+.xr-r span{font-size:15px;color:var(--g)}
+.xr-d{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--g)}
+.xr-t{font-size:16px;line-height:1.5;color:#333;display:flex;flex-direction:column;gap:6px}
+.xr-t em{font-style:normal;font-family:'Covered By Your Grace',cursive;font-size:clamp(19px,1.6vw,23px);line-height:1.1;color:var(--pk)}
+.bl{padding-top:clamp(100px,12vw,190px);display:flex;flex-direction:column;gap:28px}
+.bl-h{max-width:18ch}
+.bl-h mark{background:var(--lm);color:inherit;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);border-top:1px solid #111;padding-top:24px}
+.bl-g p{margin:0;font-size:16px;line-height:1.6;color:#333}
+.th{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,112px);padding-top:clamp(100px,12vw,190px);padding-bottom:clamp(100px,12vw,190px)}
+.th-l,.th-r{display:flex;flex-direction:column;gap:22px}
+.th-h{font-size:clamp(32px,3.8vw,60px);max-width:16ch}
+.th-p{margin:0;font-size:17px;line-height:1.6;color:#333;max-width:52ch}
+.th-d{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:0 0 20px;font-size:15px;line-height:1.5}
+.th-d dt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--g);padding-top:3px}
+.th-d dd{margin:0}
+.rc{list-style:none;margin:0;padding:0;border-top:1.5px solid #111}
+.rc li>*{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln);font-size:16px}
+.rc li>span{display:flex}
+.rc li{display:block}
+.rc em{flex-shrink:0;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--g);transition:color .3s}
+.rc a:hover em{color:var(--pk)}
+@media (max-width:899px){.ai{grid-template-columns:minmax(0,1fr)}.ai-im{max-width:360px}.xr{grid-template-columns:32px minmax(0,1fr)}.xr-d,.xr-t{grid-column:2}.bl-g{grid-template-columns:minmax(0,1fr)}.th{grid-template-columns:minmax(0,1fr)}}
+
+body{background:#f4f2ee}
 </style>
-<style>*{box-sizing:border-box}img,video{max-width:100%}html{scroll-behavior:smooth}</style>
-<script src="/motion.js"></script>
-</head>
-<body>
-<div style="background:#f4f2ee;color:#111;font-family:Inter,Helvetica,Arial,sans-serif;font-weight:300;overflow:hidden">
-
-  <header style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,4vw,56px);flex-wrap:wrap">
-    <a href="/" style="background:#111;color:#fff;font-size:22px;letter-spacing:.02em;line-height:1;padding:4px 10px 7px">H AR HASH</a>
-    <nav style="display:flex;gap:clamp(16px,3vw,36px);font-size:15px;flex-wrap:wrap"><a href="/">Work</a><a href="/about">About</a><a href="/film">Film</a><a href="/contact">Contact</a></nav>
+</helmet>
+<div class="ldr" aria-hidden="true"><div class="ldr-in"><span class="ldr-h"><span class="ldr-h1">h</span><span class="ldr-d">.</span></span><span class="ldr-s"></span><div class="ldr-g"><canvas class="hgame" height="160"></canvas><span class="ldr-tip">no network. play while it comes back. <b>space</b> or tap to jump.</span></div></div></div>
+<div class="h5">
+  <div class="gr" aria-hidden="true"></div>
+  <header class="hd">
+    <a href="index.html" class="hd-l" aria-label="Harhash, home">h.</a>
+    <nav class="hd-n"><span class="wd"><a href="work.html" aria-haspopup="true">Work</a><span class="wd-p" role="menu"><span class="wd-c"><span class="wd-h">For clients</span><ul><li><a href="el-gouna.html"><span>01</span>El Gouna</a></li><li><a href="east-lane.html"><span>02</span>East Lane</a></li><li><a href="le-marche.html"><span>03</span>Le Marché</a></li><li><a href="v7-gulfood.html"><span>04</span>V7 · Gulfood</a></li><li><a href="live.html"><span>05</span>Concert Visuals</a></li><li><a href="fitsole-nba.html"><span>06</span>Fitsole × NBA</a></li><li><a href="kids-bay.html"><span>07</span>Kids Bay</a></li></ul></span><span class="wd-c"><span class="wd-h">On my own</span><ul><li><a href="resilience.html"><span>08</span>Resilience</a></li><li><a href="the-red-current.html"><span>09</span>The Red Current</a></li><li><a href="dar-rasheed.html"><span>10</span>Dar Rasheed</a></li></ul><a class="wd-all" href="work.html">All work ↗</a></span></span></span><a href="about.html" aria-current="page">About</a><a href="film.html">Film</a><a href="digital.html">Digital</a><a href="contact.html" class="hd-c">Contact</a></nav>
   </header>
-
-  <section style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,80px);padding:clamp(32px,5vw,72px) clamp(16px,4vw,56px) clamp(56px,8vw,112px);align-items:flex-end">
-    <div style="flex:1 1 320px;max-width:480px;position:relative">
-      <img src="/img2/e3d64c96eab2.jpg" alt="Ibrahim Harhash, black and white portrait" style="width:100%;aspect-ratio:5/6;object-fit:cover;display:block;transform:rotate(-2deg);border:10px solid #fff;box-shadow:0 14px 36px rgba(0,0,0,.18)">
-      <span style="position:absolute;left:-6px;bottom:-34px;font-family:'Covered By Your Grace',cursive;font-size:30px;color:#E4318F;transform:rotate(-5deg)">everyone just calls me harhash anyway.</span>
+<nav class="fbar" aria-label="Site"><button class="fb-t" type="button" aria-label="Back to the top">↑</button><a href="index.html" class="fb-hm">Home</a><span class="fb-w"><a href="work.html">Work</a><span class="fb-p"><span class="fb-pc"><span class="fb-h">For clients</span><ul><li><a href="el-gouna.html"><span>01</span>El Gouna</a></li><li><a href="east-lane.html"><span>02</span>East Lane</a></li><li><a href="le-marche.html"><span>03</span>Le Marché</a></li><li><a href="v7-gulfood.html"><span>04</span>V7 · Gulfood</a></li><li><a href="live.html"><span>05</span>Concert Visuals</a></li><li><a href="fitsole-nba.html"><span>06</span>Fitsole × NBA</a></li><li><a href="kids-bay.html"><span>07</span>Kids Bay</a></li></ul></span><span class="fb-pc"><span class="fb-h">On my own</span><ul><li><a href="resilience.html"><span>08</span>Resilience</a></li><li><a href="the-red-current.html"><span>09</span>The Red Current</a></li><li><a href="dar-rasheed.html"><span>10</span>Dar Rasheed</a></li></ul><a class="fb-all" href="work.html">All work ↗</a></span></span></span><a href="about.html" class="fb-ab" aria-current="page">About</a><span class="fb-x"><a href="film.html">Film</a><a href="digital.html">Digital</a></span><span class="fb-m"><button type="button" class="fb-mb" aria-label="More pages">More</button><span class="fb-mp"><a href="about.html" class="fb-ab2" aria-current="page">About</a><a href="film.html">Film</a><a href="digital.html">Digital</a></span></span><a href="contact.html" class="fb-c">Contact</a></nav>
+  <section class="ai pg">
+    <div class="ai-tx">
+      <span class="lab2 rv">About</span>
+      <h1 class="ai-h rv">I'm Ibrahim, a creative director who started as an architect.</h1>
+      <p class="ai-p rv">That mostly means I think in space, structure and how people actually move through a thing before I think about how it looks.</p>
+      <p class="ai-p2 rv">I work across branding, experiential and event design, art direction and AI-driven visual systems. Concert visuals, NBA-licensed merch, full rebrands, event experiences. The through-line isn't a medium. The idea comes first and everything else serves it.</p>
+      <div class="ai-row rv"><span class="pill">Open to new roles and projects</span><a class="ul" href="/img/1bb544f61b63.pdf" target="_blank" rel="noopener">Download CV (PDF) ↗</a></div>
     </div>
-    <div style="flex:1.6 1 440px;display:flex;flex-direction:column;gap:24px">
-      <h1 style="margin:0;font-weight:300;font-size:clamp(72px,11vw,180px);letter-spacing:-.06em;line-height:.82">About</h1>
-      <p style="margin:0;font-size:clamp(24px,2.8vw,42px);line-height:1.15;letter-spacing:-.025em">I'm Ibrahim, a creative director who started as an architect. That mostly means I think in space, structure and how people actually move through a thing before I think about how it looks.</p>
-      <p style="margin:0;font-size:17px;line-height:1.6;max-width:640px">I work across branding, experiential and event design, art direction and AI-driven visual systems. Concert visuals, NBA-licensed merch, full rebrands, event experiences. The through-line isn't a medium. The idea comes first and everything else serves it.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-        <span style="background:#C6FF00;font-size:14px;font-weight:400;padding:7px 12px">Currently: Creative Director, The Design Boutique</span>
-        <a href="/img1/Ibrahim_Harhash_CV.pdf" target="_blank" rel="noopener" download="Ibrahim_Harhash_CV.pdf" style="font-size:14px;font-weight:400;padding:6px 12px;border:1px solid #111">Download CV (PDF)</a>
-      </div>
+    <figure class="ai-im rv"><span class="ai-fr"><img src="/img/cc3ed0700987.webp" alt="Ibrahim Harhash, black and white portrait"></span><figcaption class="hw">everyone just calls me harhash anyway.</figcaption></figure>
+  </section>
+
+  <section class="sx pg">
+    <div class="sx-hd rv"><h2>Experience</h2><span class="lab2">2023 — 2026</span></div>
+    <ol class="xl"><li class="xr rv"><span class="xr-n">01</span><span class="xr-r"><b>Creative director</b><span>The Design Boutique</span></span><span class="xr-d">Oct 2025 — Dec 2026</span><span class="xr-t">Events, exhibition stands and experiential spaces. East Lane, Le Marché, El Gouna.<em>set the idea. then defended it.</em></span></li><li class="xr rv"><span class="xr-n">02</span><span class="xr-r"><b>Senior graphic designer</b><span>KUL Agency, Dubai (remote)</span></span><span class="xr-d">Sep 2025 — Jan 2026</span><span class="xr-t">Branding from concept to delivery: identities, campaign systems, client pitches.<em>dubai on the other end of a screen.</em></span></li><li class="xr rv"><span class="xr-n">03</span><span class="xr-r"><b>Founder, creative director</b><span>Resilience</span></span><span class="xr-d"></span><span class="xr-t">My own streetwear label. Identity, product, shoots, drops.<em>the part that sells, and the part that doesn't.</em></span></li><li class="xr rv"><span class="xr-n">04</span><span class="xr-r"><b>Senior designer, apparel</b><span>Fitsole</span></span><span class="xr-d">Aug 2023 — Jun 2025</span><span class="xr-t">Apparel and seasonal campaigns, including the official NBA capsule.<em>got paid to make things. good deal.</em></span></li><li class="xr rv"><span class="xr-n">05</span><span class="xr-r"><b>Concert visuals and artwork</b><span>Freelance</span></span><span class="xr-d"></span><span class="xr-t">Stage visuals and artwork for tul8te, Marwan Pablo and Abyusif.</span></li></ol>
+  </section>
+
+  <section class="bl pg">
+    <span class="lab2 rv">What I believe</span>
+    <p class="bl-h rv">Fake emotion doesn't last. <mark>Real emotion does.</mark></p>
+    <div class="bl-g">
+      <p class="rv">“Make it like this other thing” is how you end up with a worse version of that thing. I'd rather find the real idea sitting inside the brand: its language, its moment, its place.</p>
+      <p class="rv">So the work feels like it belongs to them and not to a generic mood board.</p>
+      <p class="rv">AI is a tool I use, not a shortcut I hide behind. It helps me explore and see faster. It doesn't have the idea for me. The idea still has to come from a person.</p>
     </div>
   </section>
 
-  <section style="background:#111;color:#f4f2ee;padding:clamp(56px,8vw,112px) clamp(16px,4vw,56px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><span style="font-size:clamp(36px,5vw,72px);letter-spacing:-.04em;line-height:1">Section A–A</span><span style="font-size:13px;letter-spacing:.08em;color:#9a9a9a">A TIMELINE, DRAWN LIKE A BUILDING CUT</span></div>
-    <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:2px solid #f4f2ee">
-      <div style="padding:20px 20px 0 0;border-left:1px solid rgba(255,255,255,.35);padding-left:16px;display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;letter-spacing:.08em;color:#9a9a9a">2020</span><span style="font-family:'Covered By Your Grace',cursive;font-size:26px;line-height:1.1">finished school. still not sure how.</span></div>
-      <div style="padding:20px 20px 0 16px;border-left:1px solid rgba(255,255,255,.35);display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;letter-spacing:.08em;color:#9a9a9a">2023</span><span style="font-size:16px;line-height:1.5">Full-time creative designer at Fitsole.</span><span style="font-family:'Covered By Your Grace',cursive;font-size:24px;line-height:1.1;color:#E4318F">got paid to make things. good deal.</span></div>
-      <div style="padding:20px 20px 0 16px;border-left:1px solid rgba(255,255,255,.35);display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;letter-spacing:.08em;color:#9a9a9a">JUN 2025</span><span style="font-size:16px;line-height:1.5">B.Arch, Nile University. Left Fitsole the same season.</span><span style="font-family:'Covered By Your Grace',cursive;font-size:24px;line-height:1.1;color:#E4318F">graduated. still not sure how.</span></div>
-      <div style="padding:20px 20px 0 16px;border-left:1px solid rgba(255,255,255,.35);display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;letter-spacing:.08em;color:#9a9a9a">SEP 2025</span><span style="font-size:16px;line-height:1.5">Senior graphic designer, KUL Agency, remotely.</span><span style="font-family:'Covered By Your Grace',cursive;font-size:24px;line-height:1.1;color:#E4318F">dubai on the other end of a screen.</span></div>
-      <div style="padding:20px 20px 0 16px;border-left:1px solid rgba(255,255,255,.35);display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;letter-spacing:.08em;color:#C6FF00">OCT 2025</span><span style="font-size:16px;line-height:1.5">Creative director, The Design Boutique, Cairo.</span></div>
-      <div style="padding:20px 20px 0 16px;border-left:1px solid rgba(255,255,255,.35);display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;letter-spacing:.08em;color:#9a9a9a">JAN 2026</span><span style="font-size:16px;line-height:1.5">Left KUL.</span><span style="font-family:'Covered By Your Grace',cursive;font-size:24px;line-height:1.1;color:#E4318F">one plate fewer to spin.</span></div>
+  <section class="th pg">
+    <div class="th-l">
+      <span class="lab2 rv">Where the thinking comes from</span>
+      <p class="th-h rv">B.Arch, Nile University. Not a detour.</p>
+      <p class="th-p rv">My graduation project, <a class="ul" href="dar-rasheed.html">Dar Rasheed</a>, rebuilt the mashrabiya of Rashid as a modern building skin. Finding what's real in a place and making it new without faking it. Same thing I do now with brands and stages. It just started with a building.</p>
+    </div>
+    <div class="th-r">
+      <dl class="th-d rv"><dt>Tools</dt><dd>Adobe Creative Suite, Blender, Figma, Notion, AutoCAD, Revit, Lumion, Enscape, Krea, ChatGPT, Claude</dd><dt>Languages</dt><dd>Arabic, native. English, fluent (IELTS).</dd></dl>
+      <span class="lab2 rv">Recognition</span>
+      <ul class="rc rv"><li><a href="the-red-current.html"><span>1st place, SYNC × nsave “Limitless Red”</span><em>Dec 2025 ↗</em></a></li><li><a href="film.html"><span>Cairo Photo Week 2025, Grain III</span><em>Film ↗</em></a></li><li><div><span>UNESCO City Lab, Córdoba Architecture &amp; Heritage Workshop</span><em>Selected</em></div></li><li><a href="live.html"><span>Concert visuals across 15 cities</span><em>Concert Visuals ↗</em></a></li></ul>
     </div>
   </section>
 
-  <section style="padding:clamp(56px,8vw,112px) clamp(16px,4vw,56px);display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)">
-    <span style="font-size:13px;letter-spacing:.08em">WHAT I BELIEVE</span>
-    <p style="margin:0;font-size:clamp(44px,7vw,112px);letter-spacing:-.05em;line-height:.9">Fake emotion doesn't last. <span style="background:#C6FF00;padding:0 .12em">Real emotion does.</span></p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);border-top:1px solid #111;padding-top:24px">
-      <p style="margin:0;font-size:17px;line-height:1.6">"Make it like this other thing" is how you end up with a worse version of that thing. I'd rather find the real idea sitting inside the brand: its language, its moment, its place.</p>
-      <p style="margin:0;font-size:17px;line-height:1.6">So the work feels like it belongs to them and not to a generic mood board.</p>
-      <p style="margin:0;font-size:17px;line-height:1.6">AI is a tool I use, not a shortcut I hide behind. It helps me explore and see faster. It doesn't have the idea for me. The idea still has to come from a person.</p>
-    </div>
-  </section>
-
-  <section style="background:#fff;padding:clamp(56px,8vw,112px) clamp(16px,4vw,56px);display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px);align-items:center">
-    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
-      <span style="font-size:13px;letter-spacing:.08em">WHERE THE THINKING COMES FROM</span>
-      <p style="margin:0;font-size:clamp(26px,3vw,44px);line-height:1.1;letter-spacing:-.03em">B.Arch, Nile University. Not a detour.</p>
-      <p style="margin:0;font-size:17px;line-height:1.6;max-width:560px">My graduation project, Dar Rashid, rebuilt the mashrabiya of Rashid as a modern building skin. Finding what's real in a place and making it new without faking it. Same thing I do now with brands and stages. It just started with a building.</p>
-    </div>
-    <div style="flex:1 1 360px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;font-size:15px;line-height:1.6">
-      <div><div style="font-size:12px;letter-spacing:.08em;margin-bottom:6px">TOOLS</div>Adobe Creative Suite, Figma, Notion, AutoCAD, Revit, Lumion, Enscape, Krea, ChatGPT, Claude</div>
-      <div><div style="font-size:12px;letter-spacing:.08em;margin-bottom:6px">LANGUAGES</div>Arabic, native. English, fluent (IELTS).</div>
-      <div style="grid-column:span 2"><div style="font-size:12px;letter-spacing:.08em;margin-bottom:6px">RECOGNITION</div>
-        <ul style="margin:0;padding:0;list-style:none;border-top:1px solid #111">
-          <li style="border-bottom:1px solid rgba(0,0,0,.2)"><a href="/the-red-current" style="display:flex;justify-content:space-between;gap:16px;padding:10px 0"><span>1st place, SYNC × nsave “Limitless Red”</span><span>Dec 2025 →</span></a></li>
-          <li style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.2)"><span>Cairo Photo Week 2025, Grain III</span><a href="/film">Film →</a></li>
-          <li style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.2)"><span>UNESCO City Lab, Córdoba Architecture &amp; Heritage Workshop</span><span>Selected</span></li>
-          <li style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.2)"><span>Concert visuals across 15 cities</span><a href="/live">Live →</a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section style="background:#C6FF00;padding:clamp(48px,7vw,96px) clamp(16px,4vw,56px) 32px;display:flex;flex-direction:column;gap:24px">
-    <p style="margin:0;font-size:clamp(56px,10vw,160px);letter-spacing:-.06em;line-height:.85">say hi.</p>
-    <a href="mailto:iharhash02@gmail.com" style="font-size:clamp(22px,3.2vw,46px);letter-spacing:-.03em;border-bottom:2px solid #111;align-self:flex-start">iharhash02@gmail.com</a>
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:24px">
-      <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:15px"><a href="https://instagram.com/iharhash">Instagram</a><a href="https://behance.net/iharhash">Behance</a><a href="https://linkedin.com/in/iharhashhh">LinkedIn</a></div>
-      <span style="font-family:'Covered By Your Grace',cursive;font-size:clamp(24px,2.6vw,34px);transform:rotate(-2deg)">with love to everyone who let me create.</span>
-    </div>
+  <section class="ct" id="contact">
+    <span class="ct-k">Contact</span>
+    <p class="ct-q">Got a brief that needs an idea?</p>
+    <p class="ct-h" aria-label="say hi."><span class="ct-mq"><span>say hi.</span><span aria-hidden="true">say hi.</span><span aria-hidden="true">say hi.</span><span aria-hidden="true">say hi.</span></span></p>
+    <a class="ct-e" href="mailto:iharhash02@gmail.com">iharhash02@gmail.com</a>
+    <div class="ct-f"><div class="ct-ln"><a href="https://instagram.com/iharhash">Instagram</a><a href="https://behance.net/iharhash">Behance</a><a href="https://linkedin.com/in/iharhashhh">LinkedIn</a><a href="/img/1bb544f61b63.pdf" target="_blank" rel="noopener">CV (PDF)</a></div><span class="hw" style="font-size:clamp(22px,2vw,30px)">with love to everyone who let me create.</span></div>
+    <span class="ct-c">© Ibrahim Harhash 2027</span>
   </section>
 </div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+  componentDidMount(){ try{this.loader();}catch(e){} try{this.fbar();}catch(e){} this._t=setTimeout(()=>{ this.base(); this.about(); },60); }
+  componentWillUnmount(){ clearTimeout(this._t); (this._offs||[]).forEach(f=>f()); }
+  base(){
+    const R=document.querySelector('.h5'); if(!R||R._b) return R; R._b=1;
+    const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches; this._offs=this._offs||[];
+    try{ const n=document.createElement('canvas'); n.width=n.height=180; const g=n.getContext('2d'), d=g.createImageData(180,180);
+      for(let i=0;i<d.data.length;i+=4){ const v=Math.random()*255|0; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; } g.putImageData(d,0,0);
+      n.toBlob(b=>{ if(!b) return; const u=URL.createObjectURL(b); const el=R.querySelector('.gr'); if(el) el.style.backgroundImage='url('+u+')'; this._offs.push(()=>URL.revokeObjectURL(u)); }); }catch(e){}
+    const rv=[...R.querySelectorAll('.rv')];
+    if('IntersectionObserver' in window && !RM){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{rootMargin:'0px 0px -6% 0px'}); rv.forEach(el=>io.observe(el)); this._offs.push(()=>io.disconnect()); } else rv.forEach(el=>el.classList.add('in'));
+    return R;
+  }
+
+  loader(){
+    const L=document.querySelector('.ldr'); if(!L||L._on) return; L._on=1; L.style.animation='none';
+    let seen=false; try{ seen=sessionStorage.getItem('h_seen')==='1'; sessionStorage.setItem('h_seen','1'); }catch(e){}
+    const t0=performance.now(); let done=false, playing=false;
+    const finish=()=>{ if(done) return; done=true; L.classList.remove('slow'); L.classList.add('done'); };
+    if(seen){ L.classList.add('quick'); setTimeout(finish,320); }
+    else {
+      const imgs=[...document.images].filter(i=>i.loading!=='lazy'); const MIN=1700;
+      const sl=setTimeout(()=>{ if(!done) L.classList.add('slow'); },1900);
+      const tick=()=>{ if(done) return; const ok=imgs.every(i=>i.complete); const el=performance.now()-t0;
+        if((ok&&el>MIN)||el>7000){ clearTimeout(sl); L.classList.add('out'); setTimeout(finish,380); return; }
+        requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+    // no network: same screen, same game
+    const off=()=>{ done=false; L.classList.remove('done','cover','out','slow'); L.classList.add('play','offl','quick'); this.hgame(L.querySelector('.hgame'),()=>{playing=true;}); };
+    const on=()=>{ if(!L.classList.contains('offl')) return; L.classList.remove('offl','play'); L.classList.add('done'); done=true; };
+    window.addEventListener('offline',off); window.addEventListener('online',on); if(navigator.onLine===false) setTimeout(off,400);
+    this._offs=this._offs||[]; this._offs.push(()=>{ window.removeEventListener('offline',off); window.removeEventListener('online',on); });
+    // leaving: cover, then go
+    const onClick=e=>{ const a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.dataset.go) return;
+      const h=a.getAttribute('href')||''; if(a.target==='_blank'||/^(mailto:|tel:|#|https?:)/.test(h)||h.indexOf('_blob')>-1||!/\.html$|^\/?$/.test(h)||e.metaKey||e.ctrlKey) return;
+      e.preventDefault(); e.stopPropagation(); L.classList.remove('done','play','out','slow'); L.classList.add('quick','pre'); void L.offsetWidth; L.classList.remove('pre'); L.classList.add('cover');
+      setTimeout(()=>{ a.dataset.go='1'; a.click(); setTimeout(()=>{ delete a.dataset.go; },50); },560); };
+    document.addEventListener('click',onClick,true); (this._offs=this._offs||[]).push(()=>document.removeEventListener('click',onClick,true));
+    window.addEventListener('pageshow',ev=>{ if(ev.persisted){ L.classList.remove('cover'); L.classList.add('done'); } });
+  }
+  hgame(cv,onStart,C){ C=C||{p:'#E4318F',o:'#111',k:'#C6FF00',t:'#111',m:'#6b6b6b',l:'#111'};
+    if(!cv||cv._g) return; cv._g=1; const g=cv.getContext('2d'); let W=0,H=160,dpr=Math.min(2,window.devicePixelRatio||1);
+    const size=()=>{ W=cv.clientWidth||520; cv.width=W*dpr; cv.height=H*dpr; g.setTransform(dpr,0,0,dpr,0,0); }; size(); window.addEventListener('resize',size);
+    const GY=H-28; let y=0,vy=0,obs=[],spd=4.2,score=0,best=0,state='idle',t=0,next=60,raf=0;
+    try{ best=+localStorage.getItem('h_best')||0; }catch(e){}
+    const reset=()=>{ y=0;vy=0;obs=[];spd=4.2;score=0;next=50;state='run'; };
+    const jump=()=>{ if(state!=='run'){ reset(); onStart&&onStart(); return; } if(y===0) vy=10.4; };
+    const key=e=>{ if(e.code==='Space'||e.key===' '||e.key==='ArrowUp'){ if(document.activeElement&&/input|textarea/i.test(document.activeElement.tagName)) return; e.preventDefault(); jump(); } };
+    window.addEventListener('keydown',key); cv.addEventListener('pointerdown',e=>{ e.preventDefault(); jump(); });
+    const draw=()=>{ raf=requestAnimationFrame(draw); if(document.hidden) return; t++;
+      g.clearRect(0,0,W,H); g.strokeStyle=C.l; g.lineWidth=1; g.beginPath(); g.moveTo(0,GY+.5); g.lineTo(W,GY+.5); g.stroke();
+      for(let i=0;i<W;i+=22){ const x=(i-(t*spd)%22); g.fillStyle='rgba(17,17,17,.18)'; g.fillRect(x,GY+8,6,1); }
+      if(state==='run'){ vy-=.62; y=Math.max(0,y+vy); if(y===0) vy=Math.max(0,vy);
+        if(--next<=0){ const k=Math.random(); obs.push(k<.62?{x:W+10,w:14+Math.random()*16,h:18+Math.random()*24,c:C.o}:{x:W+10,w:18,h:22,c:C.k,cone:1}); next=48+Math.random()*60-Math.min(30,score/25); }
+        obs.forEach(o=>o.x-=spd); obs=obs.filter(o=>o.x+o.w>-10); score+=.25; spd=4.2+Math.min(5,score/180);
+        const px=48,pw=26,ph=30,py=GY-ph-y; for(const o of obs){ if(px+pw-6>o.x&&px+6<o.x+o.w&&py+ph>GY-o.h+4){ state='over'; if(score>best){best=Math.floor(score); try{localStorage.setItem('h_best',best);}catch(e){}} } } }
+      obs.forEach(o=>{ g.fillStyle=o.c; if(o.cone){ g.beginPath(); g.moveTo(o.x,GY); g.lineTo(o.x+o.w/2,GY-o.h); g.lineTo(o.x+o.w,GY); g.closePath(); g.fill(); g.strokeStyle='#111'; g.stroke(); } else g.fillRect(o.x,GY-o.h,o.w,o.h); });
+      const bob=state==='run'&&y===0?Math.sin(t*.5)*1.5:0; g.save(); g.translate(48,GY-y+bob); g.rotate(state==='run'&&y>0?-.18:0); g.fillStyle=C.p; g.font="44px 'Covered By Your Grace', cursive"; g.textBaseline='alphabetic'; g.fillText('h.',0,-2); g.restore();
+      g.fillStyle=C.m; g.font="10px 'JetBrains Mono', monospace"; g.textAlign='right'; g.fillText(String(Math.floor(score)).padStart(5,'0')+'   best '+String(best).padStart(5,'0'),W-4,14); g.textAlign='left';
+      if(state!=='run'){ g.fillStyle=C.t; g.font="22px 'Covered By Your Grace', cursive"; g.fillText(state==='over'?'oops. again? space or tap.':'press space or tap to run.',96,GY-40); }
+    };
+    raf=requestAnimationFrame(draw); (this._offs=this._offs||[]).push(()=>{ cancelAnimationFrame(raf); window.removeEventListener('keydown',key); window.removeEventListener('resize',size); });
+  }
+
+  fbar(){ const b=document.querySelector('.fbar'); if(!b||b._on) return; b._on=1;
+    const t=b.querySelector('.fb-t'); t.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+    const up=()=>b.classList.toggle('up',window.scrollY>500); up(); window.addEventListener('scroll',up,{passive:true});
+    const m=b.querySelector('.fb-m'), mb=b.querySelector('.fb-mb'); mb.addEventListener('click',e=>{ e.stopPropagation(); m.classList.toggle('on'); });
+    document.addEventListener('click',e=>{ if(!m.contains(e.target)) m.classList.remove('on'); });
+    const w=b.querySelector('.fb-w'), wa=w&&w.querySelector(':scope>a'); const tch=()=>matchMedia('(hover: none), (max-width: 640px)').matches;
+    const wc=e=>{ if(!w) return; if(e.target.closest&&e.target.closest('.fb-w>a')&&tch()){ e.preventDefault(); e.stopPropagation(); m.classList.remove('on'); w.classList.toggle('on'); return; } if(!w.contains(e.target)) w.classList.remove('on'); };
+    window.addEventListener('click',wc,true); mb.addEventListener('click',()=>w&&w.classList.remove('on'));
+    (this._offs=this._offs||[]).push(()=>window.removeEventListener('click',wc,true));
+    (this._offs=this._offs||[]).push(()=>window.removeEventListener('scroll',up)); }
+
+  about(){ const R=document.querySelector('.h5'); const im=R.querySelector('.ai-fr img'), fr=R.querySelector('.ai-fr'); if(!im) return; let raf=0;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const loop=()=>{ raf=requestAnimationFrame(loop); const r=fr.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; const p=(r.top+r.height/2-innerHeight/2)/innerHeight; im.style.transform=`translateY(${(p*-30).toFixed(1)}px) scale(1.08)`; };
+    raf=requestAnimationFrame(loop); this._offs.push(()=>cancelAnimationFrame(raf)); }
+
+}
+</script>
 </body>
 </html>
